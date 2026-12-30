@@ -1,0 +1,13 @@
+services:
+  cas:
+    # Si no necesitas 6.6.9 legacy, cambia el tag a una versión 7.3.x (ej. 7.3.8.3)
+    image: apereo/cas:6.6.9
+    container_name: cas-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xms512m -Xmx2g
+    volumes:
+      - ./etc/cas/config:/etc/cas/config:ro
+      - ./etc/cas/services:/etc/cas/services:ro
